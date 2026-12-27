@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adara Wedding Planner | Setiap Detail Punya Cerita (Konsep Demo)</title>
+<meta name="description" content="Konsep website untuk Adara Wedding Planner: wedding planner yang membantu merencanakan detail dan mengoordinasi rangkaian acara pernikahan. Halaman demo oleh Kresna Studio, bukan situs resmi.">
+<meta name="theme-color" content="#5B1F27">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adara Wedding Planner | Setiap Detail Punya Cerita (Konsep Demo)">
+<meta property="og:description" content="Kami urus detailnya, Anda menikmati momennya. Konsep website demo oleh Kresna Studio, bukan situs resmi Adara Wedding Planner.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" as="image" href="assets/pengantin-merah-emas.webp" type="image/webp" fetchpriority="high">
+<style>
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fonts/fraunces-normal.woff2") format("woff2");}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400 500;font-display:swap;src:url("assets/fonts/fraunces-italic.woff2") format("woff2");}
+@font-face{font-family:"Karla";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/karla-normal.woff2") format("woff2");}
+@font-face{font-family:"Karla";font-style:italic;font-weight:400 700;font-display:swap;src:url("assets/fonts/karla-italic.woff2") format("woff2");}
+
+:root{
+  --paper:#F8F1E7;--paper-2:#F0E4D3;--paper-hi:#FCF8F1;
+  --ink:#2A191B;--body:#4E3B38;--muted:#6E5A55;
+  --wine:#5B1F27;--wine-deep:#3A1218;--wine-darkest:#290A10;
+  --terracotta:#B9573A;--accent:#A8452A;--accent-deep:#9B3D24;
+  --gold:#B4884D;--gold-light:#EBCB98;--peach:#F1C5A4;--lilac:#E9DFEE;--lilac-deep:#B9A6C6;
+  --line:rgba(42,25,27,.16);--line-light:rgba(248,241,231,.2);
+  --display:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Karla",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wrap:1240px;--gutter:clamp(20px,4.4vw,56px);--sect:clamp(70px,8.6vw,120px);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+html.modal-open{overflow:hidden;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:1.02rem;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word;}
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;}
+img{display:block;max-width:100%;height:auto;}
+h1,h2,h3,h4,p,figure,blockquote,figcaption,ul,ol,dl,dd{margin:0;}
+ul,ol{padding:0;list-style:none;}
+a{color:inherit;}
+button{font:inherit;color:inherit;cursor:pointer;}
+[hidden]{display:none !important;}
+::selection{background:var(--wine);color:var(--paper);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+.demo-bar :focus-visible,.motto-band :focus-visible,.contact :focus-visible,.site-foot :focus-visible,.mobile-menu :focus-visible{outline-color:var(--gold-light);}
+.contact__card :focus-visible{outline-color:var(--accent);}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+main:focus{outline:none;}
+.skip{position:fixed;left:12px;top:-120px;z-index:200;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--wine);color:var(--paper);font-weight:700;font-size:.84rem;text-decoration:none;}
+.skip:focus{top:12px;}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter);}
+section[id]{scroll-margin-top:82px;}
+.link{color:var(--wine);font-weight:700;text-decoration:underline;text-decoration-color:rgba(168,69,42,.55);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s;}
+.link:hover{color:var(--accent);text-decoration-color:currentColor;}
+
+/* Demo bar */
+.demo-bar{position:relative;z-index:35;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:10px 16px;background:var(--wine-deep);color:#EADFD3;font-size:.78rem;line-height:1.45;text-align:center;border-bottom:1px solid rgba(235,203,152,.25);}
+.demo-bar strong{display:inline-flex;align-items:center;padding:1px 9px;border:1px solid var(--gold-light);border-radius:999px;color:var(--gold-light);font-size:.64rem;letter-spacing:.18em;font-weight:700;}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:40;background:rgba(248,241,231,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:11px;}
+.brand{display:inline-flex;align-items:center;gap:11px;min-height:48px;color:var(--wine);text-decoration:none;}
+.brand__mark{width:34px;height:34px;flex:none;}
+.brand__txt{display:flex;flex-direction:column;line-height:1;}
+.brand__txt strong{font-family:var(--display);font-weight:500;font-size:1.72rem;letter-spacing:-.01em;color:var(--wine);}
+.brand__txt small{margin-top:4px;font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--accent);white-space:nowrap;}
+.nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,26px);}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:.86rem;font-weight:700;letter-spacing:.01em;text-decoration:none;color:var(--ink);transition:color .2s;}
+.nav a:hover{color:var(--accent);}
+.nav a.nav-cta{min-height:44px;padding:0 20px;border-radius:999px;background:var(--wine);color:var(--paper);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;transition:background-color .2s,transform .2s,color .2s;}
+.nav a.nav-cta:hover{background:var(--accent-deep);color:#FFF9F1;transform:translateY(-1px);}
+.menu-btn{display:none;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid rgba(91,31,39,.4);border-radius:999px;background:transparent;color:var(--wine);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;}
+.menu-btn__lines{width:16px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;}
+
+/* Shared type */
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:.71rem;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent);}
+.eyebrow > span{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:22px;padding:0 8px;border:1px solid currentColor;border-radius:999px;font-size:.62rem;letter-spacing:.08em;}
+.eyebrow--light{color:var(--gold-light);}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(2.25rem,4.4vw,3.9rem);line-height:1.06;letter-spacing:-.012em;color:var(--wine-deep);text-wrap:balance;}
+.h2 em{font-style:italic;font-weight:400;color:var(--accent);}
+.h2--light{color:var(--paper);}
+.h2--light em{color:var(--gold-light);}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;text-align:center;text-decoration:none;transition:transform .22s cubic-bezier(.2,.7,.2,1),background-color .22s,color .22s,border-color .22s;}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn span[aria-hidden]{font-size:1.05em;line-height:1;transition:transform .22s;}
+.btn:hover span[aria-hidden]{transform:translateX(3px);}
+.btn--solid{background:var(--wine);border-color:var(--wine);color:var(--paper);}
+.btn--solid:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#FFF9F1;}
+.btn--line{background:transparent;border-color:rgba(91,31,39,.42);color:var(--wine);}
+.btn--line:hover{background:var(--wine);border-color:var(--wine);color:var(--paper);}
+.btn--wine{width:100%;background:var(--wine);border-color:var(--wine);color:var(--paper);}
+.btn--wine:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#FFF9F1;}
+
+/* Hero */
+.hero{position:relative;padding-block:clamp(34px,5vw,72px) clamp(46px,5.6vw,84px);background:radial-gradient(56% 62% at 88% 12%,rgba(241,197,164,.5),transparent 68%),radial-gradient(42% 50% at 4% 92%,rgba(233,223,238,.85),transparent 70%),var(--paper);}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.92fr);gap:clamp(28px,4.4vw,62px);align-items:center;}
+.hero__copy{padding-block:8px;}
+.hero h1{margin-top:20px;font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,5.35vw,5rem);line-height:1;letter-spacing:-.016em;color:var(--wine-deep);text-wrap:balance;}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--accent);}
+.hero__lead{margin-top:22px;max-width:47ch;color:var(--body);font-size:1.04rem;line-height:1.72;}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+.hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:20px;font-size:.8rem;color:var(--muted);}
+.hero__meta a{display:inline-flex;align-items:center;min-height:44px;color:var(--wine);font-weight:700;text-decoration:underline;text-decoration-color:rgba(91,31,39,.3);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s;}
+.hero__meta a:hover{color:var(--accent);text-decoration-color:currentColor;}
+.hero__meta > span[aria-hidden]{color:var(--gold);}
+.hero__art{position:relative;width:100%;max-width:520px;justify-self:end;padding-top:16px;}
+.hero__arch{position:absolute;top:0;right:0;bottom:34px;width:80%;border-radius:999px 999px 24px 24px;background:linear-gradient(165deg,#F3CBA9 0%,#E8A77F 58%,#D98B60 100%);}
+.hero__arch::after{content:"";position:absolute;inset:12px;border:1px solid rgba(252,248,241,.5);border-radius:inherit;}
+.hero__vert{position:absolute;left:-26px;top:26%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+.hero__main{position:relative;z-index:1;width:74%;margin-left:auto;margin-right:4%;}
+.hero__main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:999px 999px 22px 22px;box-shadow:0 26px 60px rgba(58,18,24,.22);}
+.hero__main figcaption{margin-top:10px;text-align:right;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+.hero__main figcaption span{color:var(--terracotta);}
+.hero__inset{position:absolute;z-index:2;left:0;bottom:4px;width:43%;padding:9px 9px 12px;background:var(--paper-hi);box-shadow:0 20px 46px rgba(58,18,24,.26);transform:rotate(-4deg);animation:floaty 7s ease-in-out infinite alternate;}
+.hero__inset img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 42%;}
+.hero__inset figcaption{display:flex;flex-direction:column;gap:2px;padding:9px 3px 0;line-height:1.25;}
+.hero__inset figcaption em{font-family:var(--display);font-style:italic;font-size:1.02rem;color:var(--wine);}
+.hero__inset figcaption span{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+@keyframes floaty{from{transform:rotate(-4deg) translateY(0);}to{transform:rotate(-3.2deg) translateY(-7px);}}
+.seal{position:absolute;z-index:3;left:9%;top:0;width:108px;height:108px;border-radius:50%;background:rgba(252,248,241,.95);box-shadow:0 12px 30px rgba(58,18,24,.2),inset 0 0 0 1px rgba(91,31,39,.16);}
+.seal svg{width:100%;height:100%;display:block;}
+.seal__ring{transform-origin:70px 70px;animation:spin 38s linear infinite;}
+.seal text{font-family:var(--sans);font-size:8.9px;font-weight:700;letter-spacing:.12em;fill:var(--wine);}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Ribbon */
+.ribbon{overflow:hidden;background:var(--wine);color:var(--paper);border-top:1px solid rgba(235,203,152,.28);border-bottom:1px solid rgba(235,203,152,.28);padding:13px 0;}
+.ribbon__track{display:flex;width:max-content;animation:marquee 36s linear infinite;}
+.ribbon__group{display:flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.3;}
+.ribbon__group i{font-style:normal;font-size:.9em;color:var(--gold-light);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* Story */
+.story{padding-block:var(--sect);background:linear-gradient(180deg,var(--paper) 0%,#F3E9DC 100%);}
+.story__grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:center;}
+.story__media{position:relative;isolation:isolate;width:100%;max-width:480px;padding:0 6% 34px 0;}
+.story__media::before{content:"";position:absolute;z-index:-1;left:-9%;top:7%;width:52%;aspect-ratio:1;border-radius:50%;background:var(--lilac);}
+.story__media::after{content:"";position:absolute;z-index:-1;right:0;bottom:8%;width:38%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(180,136,77,.55);}
+.story__frame{position:relative;padding:11px 11px 0;background:var(--paper-hi);box-shadow:0 26px 60px rgba(58,18,24,.16);transform:rotate(-1.4deg);}
+.story__frame img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;}
+.story__note{position:absolute;right:0;bottom:2px;max-width:230px;padding:16px 20px 17px;background:var(--wine);color:var(--paper);transform:rotate(2.2deg);box-shadow:0 16px 36px rgba(58,18,24,.28);}
+.story__note small{display:block;font-size:.52rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-light);white-space:nowrap;}
+.story__note p{margin-top:6px;font-family:var(--display);font-style:italic;font-size:1.38rem;line-height:1.15;color:var(--paper);}
+.story__body .h2{margin-top:16px;}
+.story__lead{margin-top:24px;color:var(--body);font-size:1.04rem;}
+.story__lead::first-letter{float:left;padding:7px 10px 0 0;font-family:var(--display);font-weight:500;font-size:3.5em;line-height:.78;color:var(--accent);}
+.story__body p + p{margin-top:16px;}
+.story__body .motto + p{margin-top:0;}
+.motto{margin-top:30px;padding:6px 0 6px 22px;border-left:2px solid var(--terracotta);}
+.motto p{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.42rem,2.2vw,1.85rem);line-height:1.22;color:var(--wine);}
+.motto cite{display:block;margin-top:9px;font-style:normal;font-size:.67rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+
+/* Detail */
+.detail{padding-block:var(--sect);background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 10%,var(--paper-2) 90%,var(--paper) 100%);}
+.detail__grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(34px,6vw,88px);align-items:start;}
+.detail__body{grid-column:2;grid-row:1;}
+.detail__media{grid-column:1;grid-row:1;position:relative;padding-bottom:6px;}
+.detail__photo--a{width:78%;padding:9px 9px 0;background:var(--paper-hi);box-shadow:0 22px 50px rgba(58,18,24,.16);transform:rotate(-1.6deg);}
+.detail__photo--a img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;}
+.detail__photo--b{position:relative;width:56%;margin:-24% 0 0 auto;padding:8px 8px 0;background:var(--paper-hi);box-shadow:0 18px 42px rgba(58,18,24,.2);transform:rotate(2.4deg);}
+.detail__photo--b img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;}
+.detail__photo figcaption{padding:8px 2px 9px;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center;}
+.detail__photo--a figcaption{padding-left:9px;text-align:left;}
+.detail__body .h2{margin-top:16px;}
+.detail__intro{margin-top:18px;max-width:48ch;color:var(--body);}
+.detail__list{margin-top:28px;border-bottom:1px solid var(--line);}
+.detail__list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;padding:20px 0;border-top:1px solid var(--line);}
+.detail__list .num{padding-top:3px;font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.2;color:var(--accent);}
+.detail__list h3{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,1.7vw,1.5rem);line-height:1.2;color:var(--wine-deep);}
+.detail__list p{margin-top:6px;max-width:52ch;font-size:.95rem;line-height:1.68;color:var(--body);}
+
+/* Quote band */
+.motto-band{position:relative;background:radial-gradient(60% 90% at 50% 0%,rgba(185,87,58,.38),transparent 70%),var(--wine-deep);color:var(--paper);text-align:center;padding-block:clamp(62px,8vw,112px);overflow:hidden;}
+.motto-band::before,.motto-band::after{content:"";position:absolute;width:min(34vw,380px);aspect-ratio:1;border:1px solid rgba(235,203,152,.16);border-radius:50%;pointer-events:none;}
+.motto-band::before{left:-120px;top:-140px;}
+.motto-band::after{right:-130px;bottom:-170px;}
+.motto-band__in{position:relative;z-index:1;}
+.motto-band__orn{width:34px;height:34px;margin:0 auto 14px;color:var(--gold-light);}
+.motto-band__label{display:inline-flex;align-items:center;gap:12px;font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);}
+.motto-band__label::before,.motto-band__label::after{content:"";width:30px;height:1px;background:currentColor;opacity:.6;}
+.motto-band__en{margin-top:18px;font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,4.9vw,4.2rem);line-height:1.08;letter-spacing:-.01em;color:var(--paper);text-wrap:balance;}
+.motto-band__en em{font-style:italic;color:var(--gold-light);}
+.motto-band__id{margin:20px auto 0;max-width:52ch;font-size:.95rem;line-height:1.7;color:rgba(248,241,231,.8);}
+
+/* Gallery */
+.gallery{padding-block:var(--sect);background:var(--paper);}
+.gallery__head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr);gap:26px clamp(32px,5vw,72px);align-items:end;margin-bottom:clamp(26px,3.6vw,42px);}
+.gallery__head .h2{margin-top:14px;}
+.gallery__intro p{max-width:48ch;color:var(--body);}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+.filter{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(91,31,39,.28);border-radius:999px;background:transparent;color:var(--wine);font-family:var(--sans);font-weight:700;font-size:.76rem;letter-spacing:.04em;transition:background-color .2s,color .2s,border-color .2s;}
+.filter span{font-size:.68rem;font-weight:700;opacity:.62;}
+.filter:hover{background:rgba(91,31,39,.07);border-color:rgba(91,31,39,.5);}
+.filter.is-active{background:var(--wine);border-color:var(--wine);color:var(--paper);}
+.filter.is-active span{opacity:.82;}
+.gallery__grid{columns:3;column-gap:clamp(14px,2vw,24px);}
+.card{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:clamp(18px,2.4vw,30px);}
+.card.is-in{animation:cardIn .5s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.card__btn{position:relative;display:block;width:100%;padding:0;border:0;border-radius:3px;background:none;overflow:hidden;text-align:left;cursor:zoom-in;}
+.card__img{display:block;overflow:hidden;background:var(--paper-2);}
+.card__img img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+.card__btn:hover .card__img img,.card__btn:focus-visible .card__img img{transform:scale(1.045);}
+.card__cat{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:999px;background:rgba(252,248,241,.93);color:var(--wine);font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.4;pointer-events:none;}
+.card figcaption{margin-top:10px;}
+.card figcaption strong{display:block;font-family:var(--display);font-weight:500;font-size:1.17rem;line-height:1.28;color:var(--wine-deep);transition:color .2s;}
+.card__btn:hover + figcaption strong{color:var(--accent);}
+.card figcaption small{display:block;margin-top:3px;font-size:.64rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);}
+.gallery__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(10px,2vw,20px);padding-top:22px;border-top:1px solid var(--line);}
+.gallery__foot p{max-width:60ch;font-size:.82rem;line-height:1.6;color:var(--muted);}
+
+/* Contact */
+.contact{position:relative;background:radial-gradient(52% 62% at 92% 4%,rgba(185,87,58,.32),transparent 70%),var(--wine-deep);color:var(--paper);padding-block:var(--sect) clamp(48px,6vw,76px);overflow:hidden;}
+.contact__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(34px,5vw,76px);align-items:start;}
+.contact .eyebrow{margin-bottom:16px;}
+.contact__lead{margin-top:18px;max-width:44ch;color:rgba(248,241,231,.82);font-size:1rem;line-height:1.72;}
+.contact__list{margin-top:30px;}
+.contact__list li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 0;border-top:1px solid rgba(235,203,152,.22);}
+.contact__list li:last-child{border-bottom:1px solid rgba(235,203,152,.22);}
+.contact__list > li > span{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);}
+.contact__list a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:400;font-size:clamp(1.12rem,1.9vw,1.52rem);line-height:1.25;color:var(--paper);text-decoration:none;overflow-wrap:anywhere;transition:color .2s;}
+.contact__list a:hover{color:var(--gold-light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}
+.contact__fine{margin-top:16px;font-size:.72rem;line-height:1.6;color:rgba(248,241,231,.62);}
+.contact__card{position:relative;background:var(--paper-hi);color:var(--ink);border-radius:6px;padding:clamp(22px,3vw,36px);box-shadow:0 34px 80px rgba(0,0,0,.32);}
+.contact__card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,var(--terracotta) 0%,var(--gold) 45%,var(--lilac-deep) 100%);}
+.contact__card h3{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,2.2vw,1.85rem);line-height:1.15;color:var(--wine-deep);}
+.contact__card .sub{margin-top:5px;font-size:.86rem;line-height:1.55;color:var(--muted);}
+#inquiry{margin-top:20px;display:grid;gap:14px;}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.field label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);}
+.field label small{font-size:.64rem;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--muted);}
+.field input,.field textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid #97857F;border-radius:4px;background:#FFFDF8;color:var(--ink);font-family:var(--sans);font-size:.95rem;line-height:1.45;transition:border-color .2s;}
+.field textarea{min-height:96px;resize:vertical;}
+.field input::placeholder,.field textarea::placeholder{color:#7A6964;opacity:1;}
+.field input:focus-visible,.field textarea:focus-visible{border-color:var(--accent);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form__help{font-size:.72rem;line-height:1.55;color:var(--muted);}
+.status{padding:14px 15px;border:1px solid rgba(91,31,39,.18);border-radius:5px;background:#F2E5D3;font-size:.86rem;line-height:1.55;color:var(--ink);}
+.status__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.linkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid rgba(91,31,39,.35);border-radius:999px;background:transparent;color:var(--wine);font-family:var(--sans);font-weight:700;font-size:.74rem;letter-spacing:.04em;text-decoration:none;transition:background-color .2s,color .2s;}
+.linkbtn:hover{background:var(--wine);color:var(--paper);}
+
+/* Footer */
+.site-foot{background:var(--wine-darkest);color:rgba(248,241,231,.66);padding:30px 0 28px;border-top:1px solid rgba(235,203,152,.14);}
+.foot__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-bottom:20px;border-bottom:1px solid rgba(235,203,152,.12);}
+.foot__brand{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);}
+.foot__brand svg{width:26px;height:26px;flex:none;}
+.foot__brand p{font-family:var(--display);font-weight:500;font-size:1.35rem;line-height:1;color:var(--paper);}
+.foot__brand p small{margin-left:6px;font-family:var(--sans);font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(248,241,231,.62);}
+.foot__tag{font-family:var(--display);font-style:italic;font-size:1.08rem;color:var(--gold-light);}
+.foot__nav{display:flex;flex-wrap:wrap;gap:0 2px;margin-left:auto;}
+.foot__nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:.78rem;font-weight:700;color:rgba(248,241,231,.82);text-decoration:none;transition:color .2s;}
+.foot__nav a:first-child{padding-left:0;}
+.foot__nav a:last-child{padding-right:0;}
+.foot__nav a:hover{color:var(--gold-light);}
+.foot__legal{margin-top:18px;display:grid;gap:7px;font-size:.76rem;line-height:1.65;}
+.foot__demo{color:var(--paper);font-weight:700;font-size:.84rem;letter-spacing:.01em;}
+.foot__legal a{color:var(--gold-light);text-underline-offset:3px;}
+
+/* Mobile menu */
+.mobile-menu{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:16px var(--gutter) 26px;border:0;background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;}
+.mobile-menu[open]{display:flex;flex-direction:column;}
+.mobile-menu::backdrop{background:rgba(26,10,13,.6);}
+.mm__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.mm__close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid rgba(91,31,39,.4);border-radius:999px;background:transparent;color:var(--wine);font-family:var(--sans);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;}
+.mm__nav{display:flex;flex-direction:column;margin-top:10px;}
+.mm__nav a{display:flex;align-items:baseline;gap:14px;min-height:62px;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:400;font-size:1.95rem;line-height:1.15;color:var(--wine-deep);text-decoration:none;}
+.mm__nav a span{font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:.14em;color:var(--accent);}
+.mm__nav a:hover{color:var(--accent);}
+.mm__foot{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:.9rem;}
+.mm__foot p{margin-bottom:4px;font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.mm__foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--wine);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(91,31,39,.25);overflow-wrap:anywhere;}
+
+/* Lightbox */
+.lightbox{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5);}
+.lightbox::backdrop{background:rgba(18,7,9,.84);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);}
+.lightbox[open]{display:block;}
+.lb__panel{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);max-height:calc(100dvh - 32px);}
+.lb__close{position:absolute;top:12px;right:12px;z-index:6;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid rgba(42,25,27,.24);border-radius:999px;background:rgba(252,248,241,.95);color:var(--wine);font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.14);}
+.lb__close:hover{background:var(--wine);color:var(--paper);}
+.lb__media{display:flex;align-items:center;justify-content:center;min-height:0;height:min(82vh,760px);background:#1C0D10;}
+.lb__media img{width:100%;height:100%;max-width:none;object-fit:contain;}
+.lb__info{display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 32px);overflow-y:auto;padding:clamp(24px,3vw,40px);}
+.lb__count{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+.lb__info h3{margin-top:10px;font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.1;letter-spacing:-.01em;color:var(--wine-deep);}
+.lb__meta{margin-top:8px;font-size:.66rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.lb__note{margin-top:16px;font-size:.95rem;line-height:1.68;color:var(--body);}
+.lb__cap{margin-top:16px;padding-left:14px;border-left:2px solid var(--terracotta);font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.45;color:var(--wine);}
+.lb__src{margin-top:14px;font-size:.72rem;line-height:1.5;color:var(--muted);}
+.lb__src a{color:var(--wine);text-underline-offset:3px;}
+.lb__nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:24px;}
+.lb__nav button{min-height:48px;padding:0 12px;border:1px solid rgba(91,31,39,.32);border-radius:999px;background:transparent;color:var(--wine);font-family:var(--sans);font-weight:700;font-size:.74rem;letter-spacing:.02em;transition:background-color .2s,color .2s;}
+.lb__nav button:hover{background:var(--wine);color:var(--paper);}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* Responsive */
+@media (max-width:1080px){
+  .hero__grid{gap:34px;}
+  .hero h1{font-size:clamp(2.6rem,5.7vw,4.4rem);}
+  .seal{width:98px;height:98px;}
+  .hero__vert{display:none;}
+}
+@media (max-width:940px){
+  .nav{display:none;}
+  .menu-btn{display:inline-flex;}
+  section[id]{scroll-margin-top:76px;}
+  .hero__grid{grid-template-columns:1fr;}
+  .hero__copy{max-width:640px;}
+  .hero__art{width:min(460px,100%);margin:14px auto 0;justify-self:center;}
+  .story__grid{grid-template-columns:1fr;gap:44px;}
+  .story__media{width:min(480px,100%);margin:0 auto;}
+  .detail__grid{grid-template-columns:1fr;}
+  .detail__body{grid-column:1;grid-row:1;}
+  .detail__media{grid-column:1;grid-row:2;width:min(440px,100%);margin:14px auto 0;}
+  .gallery__head{grid-template-columns:1fr;align-items:start;}
+  .contact__grid{grid-template-columns:1fr;}
+  .contact__card{max-width:620px;}
+  .lb__panel{grid-template-columns:1fr;max-height:none;}
+  .lightbox{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;}
+  .lb__media{height:auto;}
+  .lb__media img{height:auto;max-height:46vh;width:auto;max-width:100%;margin:0 auto;}
+  .lb__info{max-height:none;overflow:visible;padding:22px 20px 24px;}
+  .lb__close{position:fixed;top:14px;right:14px;}
+}
+@media (max-width:720px){
+  .gallery__grid{columns:2;column-gap:14px;}
+  .card{margin-bottom:22px;}
+  .card__cat{top:9px;left:9px;padding:4px 8px;font-size:.54rem;}
+  .story__media{padding-right:4%;}
+  .story__note{right:2px;bottom:6px;max-width:200px;padding:13px 15px 14px;}
+  .story__note p{font-size:1.18rem;}
+  .demo-bar{font-size:.72rem;padding:8px 12px;gap:3px 7px;}
+  .demo-bar strong{font-size:.6rem;}
+}
+@media (max-width:520px){
+  .hero{padding-top:26px;}
+  .hero h1{font-size:clamp(2.45rem,11.2vw,3.3rem);}
+  .hero__lead{font-size:1rem;}
+  .hero__actions{gap:10px;}
+  .hero__actions .btn{flex:1 1 auto;padding:0 18px;}
+  .seal{width:86px;height:86px;top:0;left:6%;}
+  .hero__main figcaption{font-size:.6rem;}
+  .field-row{grid-template-columns:1fr;}
+  .motto-band__id{font-size:.9rem;}
+  .motto-band__label::before,.motto-band__label::after{width:18px;}
+  .detail__list li{grid-template-columns:38px minmax(0,1fr);gap:0 10px;padding:18px 0;}
+  .gallery__foot{flex-direction:column;align-items:flex-start;}
+  .foot__nav{margin-left:0;}
+  .contact__list a{font-size:1.12rem;}
+}
+@media (max-width:359px){
+  .gallery__grid{columns:1;}
+  .seal{width:78px;height:78px;}
+  .contact__card{padding:20px 16px;}
+  .mm__nav a{font-size:1.7rem;min-height:56px;}
+  .btn{padding:0 18px;font-size:.74rem;}
+  .detail__grid{gap:26px;}
+  .brand{gap:9px;}
+  .brand__mark{width:30px;height:30px;}
+  .brand__txt strong{font-size:1.55rem;}
+  .brand__txt small{font-size:.5rem;letter-spacing:.2em;}
+  .menu-btn{padding:0 14px;}
+  .hero__inset{width:41%;bottom:28px;padding:7px 7px 9px;}
+  .hero__inset figcaption{padding-top:7px;}
+  .hero__inset figcaption em{font-size:.86rem;}
+  .hero__inset figcaption span{font-size:.48rem;letter-spacing:.1em;}
+  .hero__main figcaption{font-size:.56rem;letter-spacing:.12em;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .ribbon__track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;}
+  .ribbon__group{white-space:normal;flex-wrap:wrap;justify-content:center;row-gap:6px;padding:0 16px;text-align:center;}
+  .ribbon__group:nth-child(2){display:none;}
+  .seal__ring{animation:none;}
+  .hero__inset{animation:none;}
+  [data-reveal]{opacity:1 !important;transform:none !important;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+
+<aside class="demo-bar" aria-label="Pemberitahuan demo">
+  <strong>DEMO</strong><span>Konsep website dari Kresna Studio. Bukan situs resmi Adara Wedding Planner.</span>
+</aside>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#main" aria-label="Adara Wedding Planner, kembali ke atas">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M20 20C20 12 24 6.5 32 5c-1 8-5 13-12 15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 20c8 0 13.5 4 15 12-8-1-13-5-15-12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 20c0 8-4 13.5-12 15 1-8 5-13 12-15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 20C12 20 6.5 16 5 8c8 1 13 5 15 12Z" fill="currentColor"/>
+        <circle cx="20" cy="20" r="2.1" fill="#F8F1E7"/>
+      </svg>
+      <span class="brand__txt"><strong>Adara</strong><small>Wedding Planner</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#cerita">Cerita</a>
+      <a href="#detail">Yang kami siapkan</a>
+      <a href="#galeri">Album</a>
+      <a class="nav-cta" href="#kontak">Hubungi kami</a>
+    </nav>
+    <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><span class="menu-btn__lines" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Adara Wedding Planner</p>
+        <h1 id="hero-title">Kami urus detailnya, <em>Anda menikmati momennya.</em></h1>
+        <p class="hero__lead">Wedding planner yang membantu merencanakan detail dan mengoordinasi rangkaian acara pernikahan Anda. Dari akad hingga resepsi, Anda cukup hadir dan menikmati harinya.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="mailto:weddingbyadara@gmail.com?subject=Rencana%20pernikahan%20di%20Adara%20Wedding%20Planner">Mulai percakapan <span aria-hidden="true">→</span></a>
+          <a class="btn btn--line" href="#galeri">Lihat album</a>
+        </div>
+        <p class="hero__meta">
+          <span>Didirikan oleh MC <a href="https://www.instagram.com/andrakarna/" target="_blank" rel="noopener">@andrakarna</a></span>
+          <span aria-hidden="true">·</span>
+          <span><a href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">@adara.wedding</a></span>
+        </p>
+      </div>
+
+      <div class="hero__art" role="group" aria-label="Sorotan album Adara Wedding Planner">
+        <div class="hero__arch" aria-hidden="true"></div>
+        <span class="hero__vert" aria-hidden="true">Where every detail tells your story</span>
+        <figure class="hero__main">
+          <img src="assets/pengantin-merah-emas.webp" width="960" height="1280" alt="Pengantin perempuan mengenakan busana adat merah dan emas dengan mahkota serta perhiasan emas." fetchpriority="high" decoding="async">
+          <figcaption>Moja &amp; Syahandra <span>·</span> Jakarta</figcaption>
+        </figure>
+        <figure class="hero__inset">
+          <img src="assets/prewedding-peach.webp" width="1000" height="1235" alt="Pasangan pengantin berpelukan di sofa oranye dengan latar dinding jingga dan rangkaian bunga oranye." decoding="async">
+          <figcaption><em>Better together</em><span>Prewedding, Bali</span></figcaption>
+        </figure>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 140 140" focusable="false">
+            <defs><path id="seal-path" d="M70,70 m-51,0 a51,51 0 1,1 102,0 a51,51 0 1,1 -102,0"/></defs>
+            <g class="seal__ring">
+              <text><textPath href="#seal-path" startOffset="0" textLength="316" lengthAdjust="spacing">SETIAP DETAIL PUNYA CERITA · ADARA WEDDING · </textPath></text>
+            </g>
+            <g transform="translate(70 70) scale(1.5) translate(-20 -20)">
+              <path d="M20 20C20 12 24 6.5 32 5c-1 8-5 13-12 15Z" fill="none" stroke="#5B1F27" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M20 20c8 0 13.5 4 15 12-8-1-13-5-15-12Z" fill="none" stroke="#5B1F27" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M20 20c0 8-4 13.5-12 15 1-8 5-13 12-15Z" fill="none" stroke="#5B1F27" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M20 20C12 20 6.5 16 5 8c8 1 13 5 15 12Z" fill="#B9573A"/>
+              <circle cx="20" cy="20" r="2.1" fill="#F8F1E7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__track">
+      <div class="ribbon__group">
+        <span>Kami urus detailnya</span><i>✿</i><span>Anda menikmati momennya</span><i>✿</i><span>Setiap detail punya cerita</span><i>✿</i>
+      </div>
+      <div class="ribbon__group">
+        <span>Kami urus detailnya</span><i>✿</i><span>Anda menikmati momennya</span><i>✿</i><span>Setiap detail punya cerita</span><i>✿</i>
+      </div>
+    </div>
+  </div>
+
+  <section class="story" id="cerita" aria-labelledby="cerita-title">
+    <div class="wrap story__grid">
+      <div class="story__media" data-reveal>
+        <figure class="story__frame">
+          <img src="assets/pengantin-tangga.webp" width="1000" height="1235" alt="Pengantin perempuan berkerudung putih berdiri di tangga kayu sebuah ruangan klasik." loading="lazy" decoding="async">
+        </figure>
+        <div class="story__note" aria-hidden="true">
+          <small>Dari caption @adara.wedding</small>
+          <p>With love,<br><em>Adara Wedding</em></p>
+        </div>
+      </div>
+      <div class="story__body" data-reveal>
+        <p class="eyebrow"><span>01</span> Cerita kami</p>
+        <h2 class="h2" id="cerita-title">Sebuah hari besar, <em>dirawat detail demi detail.</em></h2>
+        <p class="story__lead">Adara Wedding Planner didirikan oleh MC <a class="link" href="https://www.instagram.com/andrakarna/" target="_blank" rel="noopener">@andrakarna</a>. Bagi kami, hari pernikahan adalah cerita tentang dua orang dan orang-orang yang mereka cintai. Setiap detailnya pantas untuk diperhatikan.</p>
+        <p>Kami mulai dengan mendengarkan gambaran Anda: suasana yang diinginkan, tradisi yang ingin dijaga, dan momen kecil yang bermakna. Dari situ, kami membantu menyusun rencana dan mengoordinasikan vendor yang terlibat, supaya Anda bisa menikmati prosesnya.</p>
+        <blockquote class="motto">
+          <p>“We plan the details.<br>You live the moment.”</p>
+          <cite>Bio Instagram @adara.wedding</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="wrap detail__grid">
+      <div class="detail__body" data-reveal>
+        <p class="eyebrow"><span>02</span> Yang kami siapkan</p>
+        <h2 class="h2" id="detail-title">Detail yang membuat <em>hari terasa utuh.</em></h2>
+        <p class="detail__intro">Setiap acara punya kebutuhan berbeda. Empat hal ini kami rawat sejak perencanaan hingga hari acara.</p>
+        <ol class="detail__list">
+          <li>
+            <span class="num" aria-hidden="true">01</span>
+            <div>
+              <h3>Rencana &amp; alur acara</h3>
+              <p>Menyusun urutan acara dari persiapan, akad, hingga resepsi, lengkap dengan waktu dan pembagian tugas tiap tim.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">02</span>
+            <div>
+              <h3>Tradisi &amp; busana</h3>
+              <p>Memberi ruang bagi adat dan prosesi yang Anda bawa, termasuk detail busana dan perlengkapan tiap tahap.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">03</span>
+            <div>
+              <h3>Dekorasi &amp; suasana</h3>
+              <p>Menemani Anda memilih palet warna, bunga, dan tata panggung bersama vendor dekorasi, agar suasana terasa seperti cerita Anda.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">04</span>
+            <div>
+              <h3>Koordinasi vendor</h3>
+              <p>Menjadi titik temu venue, katering, fotografi, MC, hingga hiburan, supaya Anda bisa fokus menikmati acara.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="detail__media" data-reveal>
+        <figure class="detail__photo detail__photo--a">
+          <img src="assets/pengantin-pria.webp" width="820" height="1093" alt="Mempelai pria mengenakan busana adat merah dan hitam lengkap dengan blangkon." loading="lazy" decoding="async">
+          <figcaption>Busana adat</figcaption>
+        </figure>
+        <figure class="detail__photo detail__photo--b">
+          <img src="assets/pengajian-bersama.webp" width="900" height="1112" alt="Calon pengantin perempuan duduk didampingi seorang perempuan berhijab putih di depan dekorasi bunga putih." loading="lazy" decoding="async">
+          <figcaption>Pengajian</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="motto-band" aria-label="Filosofi Adara Wedding Planner">
+    <div class="wrap motto-band__in" data-reveal>
+      <svg class="motto-band__orn" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M20 20C20 12 24 6.5 32 5c-1 8-5 13-12 15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M20 20c8 0 13.5 4 15 12-8-1-13-5-15-12Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M20 20c0 8-4 13.5-12 15 1-8 5-13 12-15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M20 20C12 20 6.5 16 5 8c8 1 13 5 15 12Z" fill="currentColor"/>
+        <circle cx="20" cy="20" r="2" fill="#3A1218"/>
+      </svg>
+      <p class="motto-band__label">Filosofi Adara</p>
+      <p class="motto-band__en">We plan the details.<br><em>You live the moment.</em></p>
+      <p class="motto-band__id">Kami merencanakan detailnya. Anda hidup di dalam momennya.</p>
+    </div>
+  </section>
+
+  <section class="gallery" id="galeri" aria-labelledby="galeri-title">
+    <div class="wrap">
+      <div class="gallery__head">
+        <div data-reveal>
+          <p class="eyebrow"><span>03</span> Album</p>
+          <h2 class="h2" id="galeri-title">Dari album <em>@adara.wedding</em></h2>
+        </div>
+        <div class="gallery__intro" data-reveal>
+          <p>Dua belas momen pilihan dari arsip Instagram publik Adara. Klik salah satu foto untuk melihat cerita dan caption aslinya.</p>
+          <div class="filters" role="group" aria-label="Saring foto berdasarkan kategori">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Semua <span>12</span></button>
+            <button type="button" class="filter" data-filter="adat" aria-pressed="false">Adat <span>3</span></button>
+            <button type="button" class="filter" data-filter="pengajian" aria-pressed="false">Pengajian <span>3</span></button>
+            <button type="button" class="filter" data-filter="resepsi" aria-pressed="false">Resepsi <span>3</span></button>
+            <button type="button" class="filter" data-filter="prewedding" aria-pressed="false">Prewedding <span>2</span></button>
+            <button type="button" class="filter" data-filter="potret" aria-pressed="false">Potret <span>1</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="galeri-status" role="status" aria-live="polite"></p>
+
+      <ul class="gallery__grid" id="gallery-grid">
+        <li class="card" data-cat="adat">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Moja dan Syahandra, Adat, Kraton Majapahit Jakarta"
+              data-title="Moja &amp; Syahandra" data-meta="Adat · Kraton Majapahit, Jakarta"
+              data-note="Kedua mempelai duduk berdampingan di pelaminan merah dan emas."
+              data-caption="Side by side in red and gold, Moja &amp; Syahandra begin their life together…">
+              <span class="card__img"><img src="assets/moja-syahandra.webp" width="900" height="1112" alt="Moja dan Syahandra duduk berdampingan di pelaminan adat merah dan emas." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Adat</span>
+            </button>
+            <figcaption><strong>Moja &amp; Syahandra</strong><small>Adat · Kraton Majapahit, Jakarta</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="pengajian">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Calon pengantin, Pengajian"
+              data-title="Calon pengantin" data-meta="Pengajian"
+              data-note="Calon pengantin perempuan mengenakan kebaya lilac di depan dinding bunga putih."
+              data-caption="The bride-to-be, in bloom.">
+              <span class="card__img"><img src="assets/pengajian-lilac.webp" width="800" height="988" alt="Calon pengantin perempuan mengenakan kebaya lilac berdiri di depan rangkaian bunga putih." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Pengajian</span>
+            </button>
+            <figcaption><strong>Calon pengantin</strong><small>Pengajian</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="resepsi">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Malam resepsi Firdha dan Seno, Resepsi, Clubhouse JGC"
+              data-title="Malam resepsi Firdha &amp; Seno" data-meta="Resepsi · Clubhouse JGC"
+              data-note="Suasana malam resepsi Firdha &amp; Seno, dari jalan masuk hingga panggung."
+              data-caption="A few moments from Firdha &amp; Seno special day">
+              <span class="card__img"><img src="assets/firdha-seno-malam.webp" width="900" height="1125" alt="Pengantin perempuan berjalan di lorong acara malam Firdha dan Seno dengan dekorasi lampu dan bunga." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Resepsi</span>
+            </button>
+            <figcaption><strong>Malam resepsi Firdha &amp; Seno</strong><small>Resepsi · Clubhouse JGC</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="prewedding">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Di tengah orang tercinta, Prewedding, Bali"
+              data-title="Di tengah orang tercinta" data-meta="Kebersamaan · Bali"
+              data-note="Momen santai calon pengantin dan sahabat di sebuah taman."
+              data-caption="The bride, right where she belongs: in the middle of all the love">
+              <span class="card__img"><img src="assets/momen-bali.webp" width="960" height="641" alt="Sekelompok perempuan berfoto bersama di taman dengan busana berwarna cerah." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Prewedding</span>
+            </button>
+            <figcaption><strong>Di tengah orang tercinta</strong><small>Kebersamaan · Bali</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="adat">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Merah dan emas, Adat, Jakarta"
+              data-title="Merah dan emas" data-meta="Adat · Jakarta"
+              data-note="Pengantin perempuan dalam balutan busana adat merah dan emas."
+              data-caption="Draped in Red and Gold, She Makes Tradition Her Own">
+              <span class="card__img"><img src="assets/pengantin-merah-emas.webp" width="960" height="1280" alt="Pengantin perempuan mengenakan busana adat merah dan emas dengan mahkota serta perhiasan emas." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Adat</span>
+            </button>
+            <figcaption><strong>Merah dan emas</strong><small>Adat · Jakarta</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="prewedding">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Better Together, Prewedding, Bali"
+              data-title="Better Together" data-meta="Prewedding · Bali"
+              data-note="Prewedding bernuansa jingga: pelukan di sofa oranye di antara bunga."
+              data-caption="Sunshine, orange blooms, and a kiss">
+              <span class="card__img"><img src="assets/prewedding-peach.webp" width="1000" height="1235" alt="Pasangan pengantin berpelukan di sofa oranye dengan latar dinding jingga dan rangkaian bunga oranye." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Prewedding</span>
+            </button>
+            <figcaption><strong>Better Together</strong><small>Prewedding · Bali</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="resepsi">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Sekilas hari Firdha dan Seno, Resepsi, Clubhouse JGC"
+              data-title="Sekilas hari Firdha &amp; Seno" data-meta="Resepsi · Clubhouse JGC"
+              data-note="Momen hangat saat mempelai pria mencium dahi mempelai perempuan di antara bunga."
+              data-caption="A little glimpse into Firdha &amp; Seno Wedding day">
+              <span class="card__img"><img src="assets/firdha-seno-momen.webp" width="800" height="1422" alt="Mempelai pria mencium dahi mempelai perempuan di antara rangkaian bunga dan kain putih." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Resepsi</span>
+            </button>
+            <figcaption><strong>Sekilas hari Firdha &amp; Seno</strong><small>Resepsi · Clubhouse JGC</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="pengajian">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Diawali doa, Pengajian"
+              data-title="Diawali doa" data-meta="Pengajian"
+              data-note="Calon pengantin berdiri tenang sebelum rangkaian pengajian dimulai."
+              data-caption="A new chapter begins with prayer">
+              <span class="card__img"><img src="assets/pengajian-potret.webp" width="800" height="988" alt="Calon pengantin perempuan dalam kebaya lilac berdiri di depan dekorasi bunga putih." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Pengajian</span>
+            </button>
+            <figcaption><strong>Diawali doa</strong><small>Pengajian</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="adat">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Warisan di pundak, Adat, Kraton Majapahit Jakarta"
+              data-title="Warisan di pundak" data-meta="Adat · Kraton Majapahit, Jakarta"
+              data-note="Mempelai pria mengenakan busana adat merah dan hitam dengan blangkon."
+              data-caption="A new chapter, with tradition draped over his shoulder">
+              <span class="card__img"><img src="assets/pengantin-pria.webp" width="820" height="1093" alt="Mempelai pria mengenakan busana adat merah dan hitam lengkap dengan blangkon." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Adat</span>
+            </button>
+            <figcaption><strong>Warisan di pundak</strong><small>Adat · Kraton Majapahit, Jakarta</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="resepsi">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Kolase Firdha dan Seno, Resepsi, Clubhouse JGC"
+              data-title="Kolase Firdha &amp; Seno" data-meta="Resepsi · Clubhouse JGC"
+              data-note="Kolase momen akad dan resepsi, dari busana sampai meja tamu."
+              data-caption="A day full of laughter, love and little surprises">
+              <span class="card__img"><img src="assets/firdha-seno-kolase.webp" width="800" height="1000" alt="Kolase foto pernikahan Firdha dan Seno berisi potret pasangan, meja tamu, dan dekorasi." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Resepsi</span>
+            </button>
+            <figcaption><strong>Kolase Firdha &amp; Seno</strong><small>Resepsi · Clubhouse JGC</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="pengajian">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Satu langkah menuju ijab kabul, Pengajian"
+              data-title="Satu langkah menuju ijab kabul" data-meta="Pengajian"
+              data-note="Momen pengajian: calon pengantin duduk didampingi keluarga di depan bunga putih."
+              data-caption="One step closer to saying “I do”">
+              <span class="card__img"><img src="assets/pengajian-bersama.webp" width="900" height="1112" alt="Calon pengantin perempuan duduk didampingi seorang perempuan berhijab putih di depan dekorasi bunga putih." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Pengajian</span>
+            </button>
+            <figcaption><strong>Satu langkah menuju ijab kabul</strong><small>Pengajian</small></figcaption>
+          </figure>
+        </li>
+        <li class="card" data-cat="potret">
+          <figure>
+            <button type="button" class="card__btn" aria-label="Buka foto: Di puncak tangga, Potret"
+              data-title="Di puncak tangga" data-meta="Potret"
+              data-note="Pengantin perempuan menuruni tangga kayu dengan gaun putih dan kerudung."
+              data-caption="Every frame tells a story of poise, heritage, and effortless beauty">
+              <span class="card__img"><img src="assets/pengantin-tangga.webp" width="1000" height="1235" alt="Pengantin perempuan berkerudung putih berdiri di tangga kayu ruangan klasik." loading="lazy" decoding="async"></span>
+              <span class="card__cat">Potret</span>
+            </button>
+            <figcaption><strong>Di puncak tangga</strong><small>Potret</small></figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <div class="gallery__foot">
+        <p>Seluruh foto adalah arsip publik <a class="link" href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">@adara.wedding</a> di Instagram. Nama, tempat, dan caption mengikuti unggahan aslinya.</p>
+        <a class="btn btn--line" href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">Lihat lebih banyak di Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak" aria-labelledby="kontak-title">
+    <div class="wrap contact__grid">
+      <div class="contact__copy" data-reveal>
+        <p class="eyebrow eyebrow--light"><span>04</span> Mulai percakapan</p>
+        <h2 class="h2 h2--light" id="kontak-title">Mari mulai dari <em>cerita Anda.</em></h2>
+        <p class="contact__lead">Kirim email dan ceritakan tanggal, tempat, serta suasana yang Anda bayangkan. Kami senang mendengar rencana Anda.</p>
+        <ul class="contact__list">
+          <li><span>Email</span><a href="mailto:weddingbyadara@gmail.com">weddingbyadara@gmail.com</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/628561272171" target="_blank" rel="noopener">+62 856 1272 171 (Andra)</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">@adara.wedding</a></li>
+        </ul>
+        <p class="contact__fine">Email dan nomor telepon di atas tercantum di caption publik @adara.wedding.</p>
+      </div>
+
+      <div class="contact__card" data-reveal>
+        <h3>Tulis draf pesan</h3>
+        <p class="sub">Isi bagian yang sudah Anda tahu. Sisanya bisa diceritakan lewat email.</p>
+        <form id="inquiry">
+          <div class="field">
+            <label for="f-name">Nama</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Nama Anda">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Tanggal acara <small>(opsional)</small></label>
+              <input id="f-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="f-place">Tempat <small>(opsional)</small></label>
+              <input id="f-place" name="place" type="text" maxlength="100" placeholder="Kota atau venue">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-note">Cerita singkat <small>(opsional)</small></label>
+            <textarea id="f-note" name="note" rows="3" maxlength="800" placeholder="Suasana yang diinginkan, jumlah tamu, atau hal yang paling Anda nantikan"></textarea>
+          </div>
+          <button class="btn btn--wine" type="submit">Buka draf email <span aria-hidden="true">→</span></button>
+          <p class="form__help">Halaman demo: tidak ada data yang dikirim ke server. Kami hanya menyusun draf email di perangkat Anda, lalu Anda yang memutuskan untuk mengirimnya.</p>
+          <div class="status" id="form-status" role="status" aria-live="polite" hidden>
+            <p id="status-text"></p>
+            <div class="status__actions">
+              <button class="linkbtn" type="button" id="copy-msg">Salin pesan</button>
+              <a class="linkbtn" id="reopen-mail" href="mailto:weddingbyadara@gmail.com">Buka ulang email</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 20C20 12 24 6.5 32 5c-1 8-5 13-12 15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M20 20c8 0 13.5 4 15 12-8-1-13-5-15-12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M20 20c0 8-4 13.5-12 15 1-8 5-13 12-15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M20 20C12 20 6.5 16 5 8c8 1 13 5 15 12Z" fill="currentColor"/>
+          <circle cx="20" cy="20" r="2.1" fill="#290A10"/>
+        </svg>
+        <p>Adara<small>Wedding Planner</small></p>
+      </div>
+      <p class="foot__tag">Setiap detail punya cerita.</p>
+      <nav class="foot__nav" aria-label="Navigasi footer">
+        <a href="#cerita">Cerita</a>
+        <a href="#detail">Yang kami siapkan</a>
+        <a href="#galeri">Album</a>
+        <a href="#kontak">Kontak</a>
+        <a href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <p class="foot__demo">Demo konsep, bukan situs resmi Adara Wedding Planner.</p>
+      <p>Halaman ini dibuat oleh Kresna Studio sebagai contoh konsep website. Foto, nama, dan kutipan diambil dari profil serta caption publik Instagram <a href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">@adara.wedding</a> pada 27 Desember 2026. Konsep dan desain: Kresna Studio.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Menu utama">
+  <div class="mm__top">
+    <span class="brand" aria-hidden="true">
+      <svg class="brand__mark" viewBox="0 0 40 40" focusable="false">
+        <path d="M20 20C20 12 24 6.5 32 5c-1 8-5 13-12 15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 20c8 0 13.5 4 15 12-8-1-13-5-15-12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 20c0 8-4 13.5-12 15 1-8 5-13 12-15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M20 20C12 20 6.5 16 5 8c8 1 13 5 15 12Z" fill="currentColor"/>
+        <circle cx="20" cy="20" r="2.1" fill="#F8F1E7"/>
+      </svg>
+      <span class="brand__txt"><strong>Adara</strong><small>Wedding Planner</small></span>
+    </span>
+    <button class="mm__close" id="menu-close" type="button" data-close-menu>Tutup ✕</button>
+  </div>
+  <nav class="mm__nav" aria-label="Navigasi mobile">
+    <a href="#cerita"><span>01</span>Cerita</a>
+    <a href="#detail"><span>02</span>Yang kami siapkan</a>
+    <a href="#galeri"><span>03</span>Album</a>
+    <a href="#kontak"><span>04</span>Kontak</a>
+  </nav>
+  <div class="mm__foot">
+    <p>Mulai percakapan</p>
+    <a href="mailto:weddingbyadara@gmail.com">weddingbyadara@gmail.com</a>
+    <a href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">@adara.wedding</a>
+    <a href="https://www.instagram.com/andrakarna/" target="_blank" rel="noopener">MC @andrakarna</a>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Penampil foto album">
+  <div class="lb__panel">
+    <button class="lb__close" id="lb-close" type="button" aria-label="Tutup penampil foto">Tutup ✕</button>
+    <figure class="lb__media">
+      <img id="lightbox-img" alt="" width="900" height="1112">
+    </figure>
+    <div class="lb__info">
+      <p class="lb__count" id="lb-count">1 / 12</p>
+      <h3 id="lb-title"></h3>
+      <p class="lb__meta" id="lb-meta"></p>
+      <p class="lb__note" id="lb-note"></p>
+      <blockquote class="lb__cap" id="lb-cap"></blockquote>
+      <p class="lb__src">Sumber: <a href="https://www.instagram.com/adara.wedding/" target="_blank" rel="noopener">@adara.wedding</a> di Instagram</p>
+      <div class="lb__nav">
+        <button type="button" id="lb-prev" aria-label="Foto sebelumnya">← Sebelumnya</button>
+        <button type="button" id="lb-next" aria-label="Foto berikutnya">Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var EMAIL='weddingbyadara@gmail.com';
+  function lockScroll(){root.classList.add('modal-open');}
+  function unlockScroll(){if(!document.querySelector('dialog[open]'))root.classList.remove('modal-open');}
+
+  /* Mobile menu */
+  var menu=document.getElementById('mobile-menu');
+  var openBtn=document.getElementById('menu-open');
+  function openMenu(){
+    if(menu.showModal){menu.showModal();}else{menu.setAttribute('open','');}
+    openBtn.setAttribute('aria-expanded','true');
+    lockScroll();
+  }
+  openBtn.addEventListener('click',openMenu);
+  menu.querySelector('[data-close-menu]').addEventListener('click',function(){menu.close();});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.close();});});
+  menu.addEventListener('close',function(){openBtn.setAttribute('aria-expanded','false');unlockScroll();});
+
+  /* Gallery filter */
+  var filterBtns=Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var galeriStatus=document.getElementById('galeri-status');
+  var LABELS={all:'semua kategori',adat:'Adat',pengajian:'Pengajian',resepsi:'Resepsi',prewedding:'Prewedding',potret:'Potret'};
+  function applyFilter(cat){
+    var shown=0;
+    filterBtns.forEach(function(b){
+      var on=b.getAttribute('data-filter')===cat;
+      b.classList.toggle('is-active',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    cards.forEach(function(card){
+      var show=cat==='all'||card.getAttribute('data-cat')===cat;
+      card.hidden=!show;
+      card.classList.remove('is-in');
+      if(show){void card.offsetWidth;card.classList.add('is-in');shown++;}
+    });
+    if(galeriStatus)galeriStatus.textContent=shown+' foto ditampilkan untuk '+LABELS[cat]+'.';
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click',function(){applyFilter(b.getAttribute('data-filter'));});
+  });
+
+  /* Lightbox */
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lightbox-img');
+  var lbTitle=document.getElementById('lb-title');
+  var lbMeta=document.getElementById('lb-meta');
+  var lbNote=document.getElementById('lb-note');
+  var lbCap=document.getElementById('lb-cap');
+  var lbCount=document.getElementById('lb-count');
+  var lbClose=document.getElementById('lb-close');
+  var cardBtns=Array.prototype.slice.call(document.querySelectorAll('.card__btn'));
+  var visibleBtns=[];
+  var current=0;
+  function refreshButtons(){
+    visibleBtns=cardBtns.filter(function(b){return !b.closest('.card').hidden;});
+  }
+  function showPhoto(i){
+    if(!visibleBtns.length)return;
+    current=(i+visibleBtns.length)%visibleBtns.length;
+    var b=visibleBtns[current];
+    var img=b.querySelector('img');
+    lbImg.src=img.getAttribute('src');
+    lbImg.alt=img.getAttribute('alt');
+    var w=img.getAttribute('width'),h=img.getAttribute('height');
+    if(w&&h){lbImg.setAttribute('width',w);lbImg.setAttribute('height',h);}
+    lbTitle.textContent=b.getAttribute('data-title');
+    lbMeta.textContent=b.getAttribute('data-meta');
+    lbNote.textContent=b.getAttribute('data-note');
+    lbCap.textContent='“'+b.getAttribute('data-caption')+'”';
+    lbCount.textContent=(current+1)+' / '+visibleBtns.length;
+  }
+  function openLightbox(btn){
+    refreshButtons();
+    var i=visibleBtns.indexOf(btn);
+    showPhoto(i<0?0:i);
+    if(lb.showModal){lb.showModal();}else{lb.setAttribute('open','');}
+    lockScroll();
+    lbClose.focus();
+  }
+  cardBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){openLightbox(btn);});
+  });
+  lbClose.addEventListener('click',function(){lb.close();});
+  document.getElementById('lb-prev').addEventListener('click',function(){showPhoto(current-1);});
+  document.getElementById('lb-next').addEventListener('click',function(){showPhoto(current+1);});
+  lb.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(current-1);}
+    if(e.key==='ArrowRight'){e.preventDefault();showPhoto(current+1);}
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  lb.addEventListener('close',function(){unlockScroll();});
+
+  /* Contact form: compose a mailto draft, nothing is sent by the page */
+  var form=document.getElementById('inquiry');
+  var status=document.getElementById('form-status');
+  var statusText=document.getElementById('status-text');
+  var reopen=document.getElementById('reopen-mail');
+  var copyBtn=document.getElementById('copy-msg');
+  var lastBody='';
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    var name=document.getElementById('f-name').value.trim();
+    var dateVal=document.getElementById('f-date').value;
+    var dateText='belum ditentukan';
+    if(dateVal){
+      var d=new Date(dateVal+'T00:00:00');
+      if(!isNaN(d.getTime()))dateText=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(d);
+    }
+    var place=document.getElementById('f-place').value.trim()||'belum ditentukan';
+    var note=document.getElementById('f-note').value.trim()||'-';
+    var subject='Rencana pernikahan: '+name;
+    lastBody='Halo Adara Wedding Planner,\n\nSaya '+name+'.\nTanggal acara: '+dateText+'\nTempat: '+place+'\nCerita singkat: '+note+'\n\nSaya ingin berdiskusi tentang rencana pernikahan ini. Terima kasih.';
+    var mailto='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastBody);
+    reopen.href=mailto;
+    statusText.textContent='Draf email untuk Adara Wedding Planner sudah disiapkan. Kalau aplikasi email tidak terbuka otomatis, salin pesannya dan kirim ke '+EMAIL+'.';
+    status.hidden=false;
+    window.location.href=mailto;
+  });
+  copyBtn.addEventListener('click',function(){
+    if(!lastBody)return;
+    function done(ok){
+      copyBtn.textContent=ok?'Pesan tersalin':'Tidak bisa menyalin, pilih manual';
+      setTimeout(function(){copyBtn.textContent='Salin pesan';},2600);
+    }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=lastBody;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy');}catch(err){ok=false;}
+      document.body.removeChild(ta);done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastBody).then(function(){done(true);},fallback);
+    }else{fallback();}
+  });
+
+  /* Subtle reveal on scroll; content stays visible without JS */
+  var items=Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target);}
+      });
+    },{rootMargin:'0px 0px -7% 0px',threshold:.06});
+    items.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
